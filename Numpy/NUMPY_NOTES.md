@@ -1,5 +1,5 @@
 # 📚 NumPy Learning Notes
-## Phase 1 & Phase 2 - Complete Guide
+## Phase 1 to Phase 4 - Complete Guide
 
 ---
 
@@ -75,10 +75,13 @@ rand = np.random.random((3, 4))  # 3x4 random array (values 0-1)
 # 5. ARANGE - Create array with sequence of numbers
 sequence = np.arange(0, 10, 2)  # start, stop, step
 # Output: [0 2 4 6 8]
-#6. LINSPACE - Create array with evenly spaced numbers
+
+# 6. LINSPACE - Create array with evenly spaced numbers
 linspace_arr = np.linspace(0, 1, 5)  # start, stop, number of elements
 # Output: [0.   0.25 0.5  0.75 1.  ]
-# Creates 5 evenly spaced points between 0 and 1```
+# Creates 5 evenly spaced points between 0 and 1
+```
+
 
 ### 5. Random Generation Functions
 
@@ -232,7 +235,7 @@ odd_arr = numb[numb % 2 != 0]
 print("Filtered odd array ", odd_arr)  # [1 3 5 7 9]
 ```
 
-### 14. Filtering with Masks
+### 13. Filtering with Masks
 
 ```python
 numb = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
@@ -245,7 +248,7 @@ print("Mask for numbers greater than 5 ", mask)  # [False False False False Fals
 print("Numbers greater than 5: ", numb[mask])  # [6 7 8 9 10]
 ```
 
-### 15. Fancy Indexing vs np.where()
+### 14. Fancy Indexing vs np.where()
 
 ```python
 numb = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
@@ -403,6 +406,63 @@ plt.show()
 
 ---
 
+## Phase 4: Vectorized and File Operations
+
+### 23. Vector Math and Element-wise Operations
+
+```python
+vector1 = np.array([1, 2, 3, 4, 5])
+vector2 = np.array([6, 7, 8, 9, 10])
+
+print("ADDITION: ", vector1 + vector2)
+print("SUBTRACTION: ", vector2 - vector1)
+print("MULTIPLICATION: ", vector1 * vector2)
+print("SCALAR MULTIPLICATION: ", (vector1 * vector2) * 4)
+print("DOT PRODUCT: ", np.dot(vector1, vector2))
+```
+
+### 24. Vectorized String Operations
+
+```python
+restro_type = np.array(['birayni', 'chinese', 'pizza', 'buger', 'cafe'])
+vectorized_arr = np.vectorize(str.upper)
+print("VECTORIZED UPPER: ", vectorized_arr(restro_type))
+```
+
+### 25. Saving and Loading NumPy Arrays
+
+```python
+arr1 = np.array([[1, 2, 3], [4, 5, 6]])
+arr2 = np.random.rand(3, 3)
+arr3 = np.zeros((4, 4))
+
+np.save('arr1.npy', arr1)
+np.save('arr2.npy', arr2)
+np.save('arr3.npy', arr3)
+
+loaded_arr1 = np.load('arr1.npy')
+print(loaded_arr1)
+```
+
+### 26. Image Handling and Dark Mode
+
+```python
+logo = np.load('numpy-logo.npy')
+plt.figure(figsize=(10, 6))
+plt.imshow(logo)
+plt.title('NUMPY LOGO')
+plt.grid(False)
+
+# Dark mode by inverting the image values
+darkmode_logo = 1 - logo
+plt.figure(figsize=(10, 6))
+plt.imshow(darkmode_logo)
+plt.title('NUMPY LOGO - DARK MODE')
+plt.grid(False)
+```
+
+---
+
 ## 📋 Quick Reference
 
 ### Array Creation:
@@ -438,6 +498,9 @@ plt.show()
 - `np.vstack((arr1, arr2))` - Stack vertically (add rows)
 - `np.hstack((arr1, arr2))` - Stack horizontally (add columns)
 - `np.delete(arr, index)` - Delete element at index
+- `np.vectorize(function)(arr)` - Vectorized function application
+- `np.save('file.npy', arr)` - Save array to file
+- `np.load('file.npy')` - Load array from file
 
 ### Statistical Operations:
 - `np.sum(arr, axis)` - Sum along axis
@@ -473,6 +536,7 @@ plt.show()
 ✅ **Phase 1**: Array basics, creation methods, properties, mathematical operations, reshaping, random generation
 ✅ **Phase 2**: Slicing operations, sorting, filtering, boolean masks, fancy indexing, np.where(), array manipulation
 ✅ **Phase 3**: Advanced operations with real-world data, aggregation operations, axis operations, cumulative functions, visualization
+✅ **Phase 4**: Vector math, vectorized string operations, save/load, image handling, file operations
 
 ### Next Topics to Explore:
 - Array arithmetic and mathematical operations
@@ -503,14 +567,12 @@ plt.show()
 
 ---
 
-## 🔍 Current Progress
-- **Phase 1**: ✅ Completed (Basics, Array Creation, Properties, Mathematical Operations, Reshaping, Random Generation)
-- **Phase 2**: ✅ Completed (Slicing, Sorting, Filtering, Fancy Indexing, np.where(), Array Manipulation)
-- **Phase 3**: ✅ In Progress (Advanced Operations, Real-world Data, Axis Operations, Cumulative Functions)
-- **Next**: Array Arithmetic, Broadcasting, Statistical Functions, Linear Algebra
-
----
-
-**Last Updated**: May 10, 2026  
-**Reference**: NumPy Official Documentation  
-**Progress**: Phase 3 Started! Real-world examples & advanced operations! 🚀
+9. **np.where()**: Find indices OR conditional element replacement
+10. **Array Compatibility**: Check shapes before operations
+11. **Stacking**: `vstack` for rows, `hstack` for columns
+12. **Axis Operations**: `axis=0` operates vertically, `axis=1` operates horizontally
+13. **Cumulative Operations**: Build running totals with `cumsum`
+14. **Real-world Data**: Working with structured business data (sales, metrics, etc.)
+15. **Vectorized Operations**: Use `np.vectorize()` for element-wise functions on arrays
+16. **File I/O**: Save arrays with `np.save()` and load them with `np.load()`
+17. **Image Handling**: Display arrays as images and invert values for dark mode
