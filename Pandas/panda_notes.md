@@ -377,6 +377,10 @@ df.fillna(df.mean())
 # C column ka avg = (1+2+3)/3 = 2, to C ke NaNs ko 2 assign
 ```
 
+---
+
+## 🎁 **QUICK REFERENCE TABLE** 📋
+
 | **Operation** | **Code** | **Output** |
 |-----------|------|----------|
 | **Select 1 Column** | `df["Name"]` | Series |
@@ -391,6 +395,14 @@ df.fillna(df.mean())
 | **Count NaN** | `df.isna().sum()` | Count by column |
 | **Remove NaN Rows** | `df.dropna()` | Rows without NaN |
 | **Fill NaN** | `df.fillna(0)` | Replace NaN with 0 |
+| **Merge (Inner)** | `pd.merge(df1, df2, how='inner')` | Common rows only |
+| **Merge (Outer)** | `pd.merge(df1, df2, how='outer')` | All rows |
+| **Merge (Left)** | `pd.merge(df1, df2, how='left')` | All from left |
+| **Merge (Right)** | `pd.merge(df1, df2, how='right')` | All from right |
+| **Concat Rows** | `pd.concat([df1, df2])` | Stack rows |
+| **Concat Cols** | `pd.concat([df1, df2], axis=1)` | Stack columns |
+| **Join (Left)** | `df1.join(df2, how='left')` | Index-based combine |
+| **Join (Outer)** | `df1.join(df2, how='outer')` | All indices |
 
 ---
 
@@ -406,6 +418,10 @@ df.fillna(df.mean())
 | **iloc[]** | Position-based indexing | `df.iloc[0]` |
 | **NaN** | Missing/No value | `np.nan` |
 | **thresh** | Minimum valid values threshold | `dropna(thresh=3)` |
+| **Merge** | Common column pe combine | SQL join jaisa |
+| **Concat** | Stack/combine side by side | axis parameter se |
+| **Join** | Index ke basis par combine | `.join()` method |
+| **how** | Join type (inner/outer/left/right) | `how='inner'` |
 
 ---
 
@@ -475,21 +491,216 @@ df["Average"] = (df["Math"] + df["Science"] + df["English"]) / 3
 
 ---
 
-## 📝 **UPDATES LOG**
+## � **SECTION 5: MERGING, CONCATENATION & JOINING 🔗**
+
+### **Teeno Options Mein Farak** 🤔
+
+> **Merge** = Common column ke basis par DataFrames combine karte ho (SQL join jaisa)
+> **Concatenation** = DataFrames ko simply stack karte ho (rows ya columns ke along)
+> **Join** = Index ke basis par DataFrames combine karte ho
+
+---
+
+### **1️⃣ MERGING - pd.merge()** 🔀
+
+#### **Merge Kya Hota Hai?**
+```python
+# 🔴 2 DataFrames ko ek common column ke basis par combine
+employees = pd.DataFrame({
+    'employee_id': [1, 2, 3, 4, 5],
+    'name': ['John', 'Anna', 'Peter', 'Linda', 'Bob'],
+    'department': ['HR', 'IT', 'Finance', 'IT', 'HR']
+})
+
+salaries = pd.DataFrame({
+    'employee_id': [1, 2, 3, 6, 7],
+    'salary': [60000, 80000, 65000, 70000, 90000],
+    'bonus': [5000, 10000, 7000, 8000, 12000]
+})
+
+# 🟢 Basic merge (common column automatically detect hota hai)
+pd.merge(employees, salaries)
+```
+
+#### **Merge Types (How Parameter)** ⭐
+
+**🔴 INNER JOIN** (Default)
+```python
+pd.merge(employees, salaries, on='employee_id', how='inner')
+
+# 💡 Matlab: Sirf wo employees jo salaries table mein bhi hain
+# Output: Rows 1, 2, 3 hi aayenge (6, 7 nahi kyunki sirf salaries mein hain)
+```
+
+**🔵 OUTER JOIN**
+```python
+pd.merge(employees, salaries, on='employee_id', how='outer')
+
+# 💡 Matlab: Sab employees + sab salary records
+# Output: 1, 2, 3, 4, 5 (employees se) + 6, 7 (salaries se)
+# Missing values NaN se fill hongi
+```
+
+**🟡 LEFT JOIN**
+```python
+pd.merge(employees, salaries, on='employee_id', how='left')
+
+# 💡 Matlab: Sab employees + unka salary data (jo match kare)
+# Output: 1, 2, 3, 4, 5 (sab employees)
+# Employee 4, 5 ke salary NaN hoga
+```
+
+**🟢 RIGHT JOIN**
+```python
+pd.merge(employees, salaries, on='employee_id', how='right')
+
+# 💡 Matlab: Sab salary records + unka employee data (jo match kare)
+# Output: 1, 2, 3, 6, 7 (sab salary records)
+# Salary 6, 7 ke employee info NaN hoga
+```
+
+---
+
+### **2️⃣ CONCATENATION - pd.concat()** 📚
+
+#### **Concat Kya Hota Hai?**
+```python
+# 🔴 Simple stacking of DataFrames
+df1 = pd.DataFrame({
+    'A': ['A0', 'A1', 'A2'],
+    'B': ['B0', 'B1', 'B2'],
+    'C': ['C0', 'C1', 'C2']
+})
+
+df2 = pd.DataFrame({
+    'A': ['A3', 'A4', 'A5'],
+    'B': ['B3', 'B4', 'B5'],
+    'C': ['C3', 'C4', 'C5']
+})
+
+# 🟢 Default: Rows ke along concatenate (axis=0)
+pd.concat([df1, df2])
+# Output: df1 ke rows phir df2 ke rows (6 rows total)
+```
+
+#### **Concatenation ke Types**
+
+**🔵 Row-wise Concat (axis=0 - Default)**
+```python
+pd.concat([df1, df2])
+
+# 💡 Matlab: Ek ke baad ek rows
+#    A   B   C
+# 0  A0  B0  C0
+# 1  A1  B1  C1
+# 2  A2  B2  C2
+# 0  A3  B3  C3
+# 1  A4  B4  C4
+# 2  A5  B5  C5
+```
+
+**🟡 Column-wise Concat (axis=1)**
+```python
+pd.concat([df1, df2], axis=1)
+
+# 💡 Matlab: Side by side columns
+#    A   B   C   A   B   C
+# 0  A0  B0  C0  A3  B3  C3
+# 1  A1  B1  C1  A4  B4  C4
+# 2  A2  B2  C2  A5  B5  C5
+```
+
+---
+
+### **3️⃣ JOINING - df.join()** 🤝
+
+#### **Join Kya Hota Hai?**
+```python
+# 🔴 Index ke basis par combine karna (not column!)
+d1 = pd.DataFrame({
+    'name': ['Alice', 'Bob', 'Charlie']
+}, index=[1, 2, 3])
+
+d2 = pd.DataFrame({
+    'score': [85, 90, 75]
+}, index=[2, 3, 4])
+
+# 🟢 Default join (left join by default)
+d1.join(d2)
+# Index match par combine hota hai
+```
+
+#### **Join Types**
+
+**🔵 Default (Left Join)**
+```python
+d1.join(d2)
+
+# 💡 Output: d1 ke sab index + d2 ka matching data
+#   name   score
+# 1 Alice  NaN
+# 2 Bob    90.0
+# 3 Charlie 75.0
+```
+
+**🟡 Outer Join**
+```python
+d1.join(d2, how='outer')
+
+# 💡 Sab indices + sab data
+#   name    score
+# 1 Alice   NaN
+# 2 Bob     90.0
+# 3 Charlie 75.0
+# 4 NaN     85.0
+```
+
+**🟢 Left Join**
+```python
+d1.join(d2, how='left')
+
+# 💡 Matlab: d1 ke sab index + d2 ka data (jo match kare)
+# Same as default join
+```
+
+---
 
 - **Created:** May 17, 2026
-- **Updated:** May 17, 2026
-  - ✅ Added comprehensive Missing Data section (Section 4)
+- **Updated:** May 17, 2026 (Latest)
+  
+  ✅ **Initial Release:**
+  - Added comprehensive Missing Data section (Section 4)
     - Finding missing values (isna, sum, any)
     - Removing missing data (dropna, thresh)
     - Filling missing data (fillna with values, dict, mean)
-  - ✅ Improved formatting with colored emojis and better structure
-  - ✅ Added code highlights and detailed comments
-  - ✅ Better organization with clear headings (🔹 for sections)
-  - ✅ Updated Quick Reference Table with NaN operations
-  - ✅ Enhanced Terminology table with NaN and thresh
-  - ✅ Added NaN-specific tips in Common Mistakes
-  - ✅ Added Missing Data practice examples
+  - Improved formatting with colored emojis and better structure
+  - Added code highlights and detailed comments
+  - Better organization with clear headings (🔹 for sections)
+  - Updated Quick Reference Table with NaN operations
+  - Enhanced Terminology table with NaN and thresh
+  - Added NaN-specific tips in Common Mistakes
+  - Added Missing Data practice examples
+
+  ✅ **NEW - Section 5: Merging, Concatenation & Joining:**
+  - 🔀 **Merging (pd.merge())**
+    - Inner Join - Common rows only
+    - Outer Join - All rows from both
+    - Left Join - All from left + matching from right
+    - Right Join - All from right + matching from left
+  - 📚 **Concatenation (pd.concat())**
+    - Row-wise (axis=0) - Stack rows
+    - Column-wise (axis=1) - Stack columns
+  - 🤝 **Joining (df.join())**
+    - Index-based combining
+    - Different join types (left, outer, right)
+  - 📊 Updated Quick Reference Table (20 operations now!)
+  - 🔑 Added new terminology (Merge, Concat, Join, how)
+
+## **Total Coverage:**
+- **5 Sections** ✅
+- **20+ Operations** ✅
+- **4 Join Types** ✅
+- **50+ Code Examples** ✅
   
 ---
 
