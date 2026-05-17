@@ -140,13 +140,13 @@ print("array sum: ", arr.sum())         # 45
 print("mean: ", arr.mean())             # 5.0
 
 # Operations along specific axis
-print("sum along axis 0 (columns): ", np.sum(arr, axis=0))  # [12 15 18]
-print("sum along axis 1 (rows): ", np.sum(arr, axis=1))     # [6 15 24]
+print("sum along axis 0 column sum : ", np.sum(arr, axis=0))  # [12 15 18]
+print("sum along axis 1 row sum  : ", np.sum(arr, axis=1))     # [6 15 24]
 ```
 
 **Axis Explanation:**
-- `axis=0`: Operations along columns (vertical)
-- `axis=1`: Operations along rows (horizontal)
+- `axis=0`: Operations  (vertical) (upper se neeche )
+- `axis=1`: Operations (horizontal) (left se right )
 
 ### 9. Array Reshaping
 

@@ -1,0 +1,496 @@
+# 🎯 PANDAS - Complete Notes in Hinglish
+
+> **Pandas** = Python Data Analysis Library | Powerful data manipulation aur cleaning ke liye
+
+---
+
+## 📌 **Introduction to Pandas**
+
+Pandas ek **powerful data manipulation library** hai jo Python mein use hota hai. Ismein 2 main structures hote hain:
+
+1. **📊 Series** - 1D data (single column jaisa)
+2. **📈 DataFrame** - 2D data (table/spreadsheet jaisa)
+
+---
+
+## 🔹 **SECTION 1: SERIES 📈**
+
+### **Kya Hota Hai Series? 🤔**
+
+> **Series** = ek **1-dimensional (1D) labeled array** jo kisi bhi prakar ka data hold kar sakta hai (numbers, strings, objects, etc.)
+
+**💡 Key Point:** Series ko **index** (label) ke saath data ko organize karte ho. Agar explicit index nahi doge to default 0,1,2,3... use hota hai.
+
+```
+Index (Label)  |  Value
+    a         |   10
+    b         |   20
+    c         |   30
+```
+
+---
+
+### **✏️ Series Banane Ke Tarike:**
+
+#### **1️⃣ List se Series**
+```python
+my_list = [10, 20, 30]
+
+# 🔴 Default index ke saath
+series_by_list = pd.Series(my_list)
+# Output:
+# 0    10
+# 1    20
+# 2    30
+
+# 🟢 Custom index ke saath
+labels = ['a', 'b', 'c']
+series_with_index = pd.Series(my_list, index=labels)
+# Output:
+# a    10
+# b    20
+# c    30
+```
+
+#### **2️⃣ NumPy Array se Series**
+```python
+arr = np.array([12, 23, 45])
+
+# 🔵 NumPy array ko easily Series mein convert
+series_arr = pd.Series(arr)
+```
+
+#### **3️⃣ Dictionary se Series** ⭐ **MOST IMPORTANT**
+```python
+d = {1: 22, 2: 33, 3: 44}
+
+# 🟡 Dictionary ke keys automatically index ban jaate hain!
+series_dict = pd.Series(d)
+# Output:
+# 1    22
+# 2    33
+# 3    44
+```
+
+**💡 Pro Tip:** Dictionary se Series banate waqt index specify karne ki zarurat nahi hoti kyunki dictionary keys hi index ka kaam karte hain.
+
+---
+
+## 🔹 **SECTION 2: DATAFRAMES 📊**
+
+### **Kya Hote Hain DataFrames? 🤔**
+
+> **DataFrame** = **jab multiple Series ko combine karte ho to DataFrame banta hai**
+
+Basically, DataFrame ek **2-dimensional (2D) table** hota hai jo:
+- **Rows** ke through data points represent karte hain
+- **Columns** ke through features/attributes represent karte hain
+
+```
+     Name    Age    City        Salary
+0    John    28     New York    65000
+1    Anna    34     Paris       70000
+2    Peter   29     Berlin      62000
+3    Linda   42     London      85000
+```
+
+---
+
+### **✏️ DataFrame Banane Ke Tarike:**
+
+#### **1️⃣ Dictionary se DataFrame**
+```python
+data = {
+    "Name": ['John', 'Anne', 'Peter', 'Linda'],
+    'Age': [28, 34, 29, 42],
+    'City': ['New York', 'Paris', 'Berlin', 'London'],
+    'Salary': [65000, 70000, 62000, 85000]
+}
+
+# 🔴 Keys automatically columns, Values automatically rows
+df = pd.DataFrame(data)
+```
+
+#### **2️⃣ List + Column Names se DataFrame**
+```python
+data_list = [
+    ['John', 28, 'New York', 65000],
+    ['Anna', 34, 'Paris', 70000],
+    ['Peter', 29, 'Berlin', 62000],
+    ['Linda', 42, 'London', 85000]
+]
+
+col = ["Name", "Age", "City", "Salary"]
+
+# 🔵 Column names explicitly specify karte ho
+df = pd.DataFrame(data_list, columns=col)
+```
+
+---
+
+## 🔹 **SECTION 3: DataFrame Me Selection & Operations 🎯**
+
+### **1️⃣ Single Column Select Karna**
+```python
+# 🔴 Ek hi column lena
+df["Name"]
+# Output: Complete 'Name' column as Series
+```
+
+### **2️⃣ Multiple Columns Select Karna**
+```python
+# 🔵 Multiple columns lene ke liye double brackets
+df[["Age", "City"]]
+# Output: 2 columns wala DataFrame
+```
+
+> **⚠️ IMPORTANT:** DataFrame mein column names use hote hain, index numbers (0,1,2,3) nahi!
+
+---
+
+### **3️⃣ Naya Column Add Karna** ✅
+```python
+# 🟢 Ek nayka column assign karte ho
+df["Designation"] = ["teacher", "engineer", "doctor", "actor"]
+
+df
+# Ab ek nayka Designation column add ho gaya!
+```
+
+---
+
+### **4️⃣ Column Remove Karna** 🗑️
+
+#### **Option A: Without inplace (Temporary) 🟡**
+```python
+# ❌ Temporary gayab, original unchanged
+df.drop("Designation", axis=1)
+# axis=1 ka matlab: Column-wise operation (left to right)
+
+# Output: Sirf print mein nahi dikhayi dega
+# Original df unchanged rahega
+```
+
+#### **Option B: With inplace (Permanent)** ⚡ **IMPORTANT**
+```python
+# ✅ PERMANENTLY original dataset se remove
+df.drop("Designation", axis=1, inplace=True)
+# inplace=True = Change main dataset mein apply karo
+```
+
+#### **Multiple Columns Remove Karna:**
+```python
+# 🔴 List deke multiple columns remove
+df.drop(["City", "Salary"], axis=1)
+```
+
+#### **Rows Remove Karna:**
+```python
+# 🔵 Row index 1 ko remove karo
+df.drop(1, axis=0)  
+# axis=0 = rows (top to bottom)
+# axis=1 = columns (left to right)
+```
+
+---
+
+### **5️⃣ Rows Select Karna** 👇
+
+#### **Single Row Select**
+```python
+# 🟡 Row index 0 ka complete data
+df.loc[0]
+# Output: Series ke roop mein
+```
+
+#### **Multiple Rows Select**
+```python
+# 🟢 Rows 0 aur 1 ke data (double brackets)
+df.loc[[0, 1]]
+# Output: DataFrame ke roop mein
+```
+
+---
+
+### **6️⃣ Specific Rows + Columns (Subset) Select Karna** 🎯
+```python
+# 🔵 Pehle rows select karo, phir columns
+df.loc[[0, 1]][["City", "Salary"]]
+# Output: Rows 0,1 ka City aur Salary columns
+
+df.loc[[2, 3]][["Name", "Age"]]
+# Output: Rows 2,3 ka Name aur Age columns
+```
+
+---
+
+### **7️⃣ Conditional Selection (Filter) 🔍**
+
+#### **Single Condition**
+```python
+# 🔴 Age > 30 condition satisfy karne wale rows
+df[df["Age"] > 30]
+
+# Output:
+#    Name Age    City   Salary
+# 1  Anna  34   Paris   70000
+# 3  Linda 42   London  85000
+```
+
+#### **Multiple Conditions** (Zaruri hain Parenthesis) ⚠️
+```python
+# 🔵 Dono conditions satisfy karne wale rows
+df[(df["Age"] > 30) & (df["City"] == "Paris")]
+
+# 🔑 RULES:
+# & = AND operator (both conditions true)
+# | = OR operator (any one condition true)
+# ⚠️ Each condition ke liye alag parenthesis ()
+```
+
+---
+
+## 🔹 **SECTION 4: MISSING DATA 🚨**
+
+### **Kya Hote Hain Missing Values? 🤔**
+
+> **Missing Data** = DataFrame mein kuch cells empty hote hain jinhe **NaN** (Not a Number) bolte hain
+
+```python
+# 🔴 Missing values wala DataFrame
+data = {
+    'A': [1, 2, np.nan, 4, 5],    # A column mein missing value
+    'B': [1, 2, 3, 4, 5],          # Complete data
+    'C': [1, 2, 3, np.nan, np.nan], # C column mein 2 missing values
+    'D': [1, np.nan, np.nan, np.nan, 5]  # D column mein 3 missing values
+}
+
+df = pd.DataFrame(data)
+```
+
+---
+
+### **1️⃣ Missing Data Find Karna** 🔍
+
+#### **isna() - Check missing values**
+```python
+# 🔴 Har cell ke liye True/False return karega
+df.isna()
+
+# Output: DataFrame jo bataega ki kaunsi jagah NaN hai
+#    A      B      C      D
+# 0  False  False  False  False
+# 1  False  False  False  True
+# 2  True   False  False  True
+# 3  False  False  True   True
+# 4  False  False  True   False
+```
+
+#### **isna().sum() - Count missing values**
+```python
+# 🔵 Har column mein kitne missing values hain
+df.isna().sum()
+
+# Output:
+# A    1  (1 NaN value)
+# B    0  (0 NaN values)
+# C    2  (2 NaN values)
+# D    3  (3 NaN values)
+
+# 💡 Matlab: A column mein 1 NaN, B mein 0, C mein 2, D mein 3
+```
+
+#### **isna().any() - Check if any missing exists**
+```python
+# 🟢 Har column mein koi bhi NaN hai ya nahi
+df.isna().any()
+
+# Output:
+# A    True    (haan, 1 missing value hai)
+# B    False   (nahi, koi missing nahi)
+# C    True    (haan, 2 missing values hain)
+# D    True    (haan, 3 missing values hain)
+```
+
+---
+
+### **2️⃣ Missing Data Remove Karna** 🗑️
+
+#### **dropna() - Remove rows with missing values**
+```python
+# 🔴 Temporary removal (original unchanged)
+df.dropna()
+
+# Output: Sirf complete rows dega (jo columns mein bhi NaN nahi hain)
+# 💡 Matlab: Rows 0 hi rahega kyunki baki sab mein kahi na kahi NaN hai
+
+# ✅ Permanent removal
+df.dropna(inplace=True)
+# Ab original dataset se hi remove ho gaya
+```
+
+#### **dropna(thresh=n) - Minimum valid values threshold**
+```python
+# 🔵 Sirf un rows ko rakhna jo atleast n non-null values hain
+df.dropna(thresh=3)
+
+# 💡 Example: 4 columns hain, thresh=3 matlab:
+# - Agar 2 values missing hain (2 complete) = remove ❌
+# - Agar 1 value missing hai (3 complete) = keep ✅
+# - Agar 0 values missing hain (4 complete) = keep ✅
+```
+
+---
+
+### **3️⃣ Missing Data Fill Karna** 📝
+
+#### **fillna(value) - Fill with specific value**
+```python
+# 🔴 Temporary: Sab NaN ko 0 se replace
+df.fillna(0)
+
+# Output: Har NaN ki jagah 0 aa jaayega
+# ✅ Permanent: inplace ke saath
+df.fillna(0, inplace=True)
+```
+
+#### **fillna(dict) - Different value for each column**
+```python
+# 🔵 Har column ke liye alag value
+val = {
+    'A': 0,      # A column ke NaN ko 0 se fill
+    'B': 100,    # B column ke NaN ko 100 se fill
+    'C': 300,    # C column ke NaN ko 300 se fill
+    'D': 500     # D column ke NaN ko 500 se fill
+}
+
+df.fillna(value=val, inplace=True)
+```
+
+#### **fillna(df.mean()) - Fill with mean/average**
+```python
+# 🟢 Har column ke NaN ko us column ka average deke fill
+df.fillna(df.mean())
+
+# 💡 Example: 
+# A column ka avg = (1+2+4+5)/4 = 3, to A ke NaN ko 3 assign
+# C column ka avg = (1+2+3)/3 = 2, to C ke NaNs ko 2 assign
+```
+
+| **Operation** | **Code** | **Output** |
+|-----------|------|----------|
+| **Select 1 Column** | `df["Name"]` | Series |
+| **Select Multiple Cols** | `df[["Name", "Age"]]` | DataFrame |
+| **Select 1 Row** | `df.loc[0]` | Series |
+| **Select Multiple Rows** | `df.loc[[0,1]]` | DataFrame |
+| **Add Column** | `df["New"] = [...]` | New column added |
+| **Remove Temp** | `df.drop("Col", axis=1)` | Original unchanged |
+| **Remove Perm** | `df.drop("Col", axis=1, inplace=True)` | Changed |
+| **Filter Data** | `df[df["Age"] > 30]` | Conditional rows |
+| **Find NaN** | `df.isna()` | True/False DataFrame |
+| **Count NaN** | `df.isna().sum()` | Count by column |
+| **Remove NaN Rows** | `df.dropna()` | Rows without NaN |
+| **Fill NaN** | `df.fillna(0)` | Replace NaN with 0 |
+
+---
+
+## 🔑 **IMPORTANT TERMINOLOGY** 📚
+
+| **Term** | **Matlab** | **Example** |
+|------|--------|---------|
+| **Index** | Row ka position/label | 0, 1, 2... |
+| **axis=0** | Rows (vertical, top to bottom) | `drop(1, axis=0)` |
+| **axis=1** | Columns (horizontal, left to right) | `drop("Col", axis=1)` |
+| **inplace** | Direct dataset mein change karo | `True/False` |
+| **loc[]** | Label-based indexing | `df.loc[0]` |
+| **iloc[]** | Position-based indexing | `df.iloc[0]` |
+| **NaN** | Missing/No value | `np.nan` |
+| **thresh** | Minimum valid values threshold | `dropna(thresh=3)` |
+
+---
+
+## ⚠️ **COMMON MISTAKES & TIPS** 
+
+1. **Single vs Multiple Selection** 🔴
+   - ✅ `df["Name"]` = Single column (Series)
+   - ✅ `df[["Name"]]` = Single column (DataFrame - double brackets!)
+   - ❌ `df["Name"]["Age"]` = ERROR!
+
+2. **Conditions mein Parenthesis Zaruri** 🔵
+   - ✅ `df[(df["Age"] > 30) & (df["City"] == "Paris")]`
+   - ❌ `df[df["Age"] > 30 & df["City"] == "Paris"]` (ERROR!)
+
+3. **inplace Parameter** 🟡
+   - ✅ Permanent change: `inplace=True`
+   - ✅ Original intact: `inplace=False` (default)
+
+4. **NaN vs 0** 🟢
+   - NaN = Missing value (not known)
+   - 0 = Actual zero value (known)
+
+---
+
+## 💪 **PRACTICE EXAMPLES**
+
+### **Example 1: Missing Data**
+```python
+# 🔴 DataFrame with missing values
+data = {
+    "Name": ["Raj", "Priya", "Arjun", None],
+    "Math": [85, np.nan, 78, 88],
+    "Science": [88, 90, np.nan, 92]
+}
+df = pd.DataFrame(data)
+
+# Q1: Kitne missing values hain?
+print(df.isna().sum())
+
+# Q2: Science mein missing values ko 85 se fill karo
+df["Science"].fillna(85, inplace=True)
+
+# Q3: Jo rows complete hain wo show karo
+print(df.dropna())
+```
+
+### **Example 2: Complete Operations**
+```python
+# 🔵 Data analysis example
+data = {
+    "Student": ["Raj", "Priya", "Arjun", "Zoya"],
+    "Math": [85, 92, 78, 88],
+    "Science": [88, 90, 85, 92],
+    "English": [80, 85, 88, 86]
+}
+df = pd.DataFrame(data)
+
+# 🟢 Math mein 80 se zyada marks
+print(df[df["Math"] > 80])
+
+# 🟡 Raj aur Priya ke Science marks
+print(df.loc[[0, 1]][["Student", "Science"]])
+
+# 🔴 Average marks column add karo
+df["Average"] = (df["Math"] + df["Science"] + df["English"]) / 3
+```
+
+---
+
+## 📝 **UPDATES LOG**
+
+- **Created:** May 17, 2026
+- **Updated:** May 17, 2026
+  - ✅ Added comprehensive Missing Data section (Section 4)
+    - Finding missing values (isna, sum, any)
+    - Removing missing data (dropna, thresh)
+    - Filling missing data (fillna with values, dict, mean)
+  - ✅ Improved formatting with colored emojis and better structure
+  - ✅ Added code highlights and detailed comments
+  - ✅ Better organization with clear headings (🔹 for sections)
+  - ✅ Updated Quick Reference Table with NaN operations
+  - ✅ Enhanced Terminology table with NaN and thresh
+  - ✅ Added NaN-specific tips in Common Mistakes
+  - ✅ Added Missing Data practice examples
+  
+---
+
+**Happy Learning! 🎓 Aage jaao aur kuch aur concepts add karo, main update kar dunga!**
