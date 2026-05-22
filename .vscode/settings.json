@@ -52,10 +52,11 @@
     ],
     "colorful-comments.highlightPlainText": true,
     "github.copilot.enable": {
-        "*": true,
+        "*": false,
         "plaintext": true,
         "markdown": false,
-        "scminput": true
+        "scminput": true,
+        "python": false
     },
     "editor.overtypeCursorStyle": "line",
     "python.analysis.autoImportCompletions": true,
