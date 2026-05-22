@@ -339,7 +339,7 @@ sales_data = np.array([
 print("Sales data shape: ", sales_data.shape)  # (5, 5)
 
 # Get first 3 rows
-print("First 3 restaurants: \n", sales_data[0:3])
+print("First 3 restaurants: \n", sales_data[0:3]) # [:3]
 
 # Get all rows, sales columns only (exclude restaurant ID)
 print("Sales data only: \n", sales_data[:, 1:])
@@ -348,12 +348,12 @@ print("Sales data only: \n", sales_data[:, 1:])
 ### 20. Aggregation Operations with Axis
 
 ```python
-# Total sales per year (sum across rows, axis=0)
+# Total sales per year (axis=0)
 yearly_total = np.sum(sales_data[:, 1:], axis=0)
 print("Total sales per year: \n", yearly_total)
 # Output: [810000, 905000, 885000, 1050000]
 
-# Total sales per restaurant (sum across columns, axis=1)
+# Total sales per restaurant ( axis=1)
 restaurant_total = np.sum(sales_data[:, 1:], axis=1)
 print("Total sales per restaurant: \n", restaurant_total)
 # Output: [820000, 610000, 990000, 970000, 785000]
@@ -425,7 +425,7 @@ print("DOT PRODUCT: ", np.dot(vector1, vector2))
 
 ```python
 restro_type = np.array(['birayni', 'chinese', 'pizza', 'buger', 'cafe'])
-vectorized_arr = np.vectorize(str.upper)
+vectorized_arr = np.vectorize(str.upper) # koi bhi python function haa sakta in place of str.upper as per need
 print("VECTORIZED UPPER: ", vectorized_arr(restro_type))
 ```
 
