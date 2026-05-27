@@ -165,7 +165,7 @@ df
 ```python
 # ❌ Temporary gayab, original unchanged
 df.drop("Designation", axis=1)
-# axis=1 ka matlab: Column-wise operation (left to right)
+# axis=1 ka matlab:  (left to right)
 
 # Output: Sirf print mein nahi dikhayi dega
 # Original df unchanged rahega
@@ -379,7 +379,301 @@ df.fillna(df.mean())
 
 ---
 
-## 🧠 **SPECIAL TIPS & TRICKS** 💡
+## 🔹 **SECTION 6: GROUP BY & AGGREGATION 📊**
+
+### **Group By Kya Hota Hai?** 🤔
+
+> **Group By** = Data ko categories ke hisaab se divide karke same category ke liye calculations karte ho
+
+```python
+# 🔴 Sample data
+data = {
+    'Category': ['A', 'B', 'A', 'B', 'A', 'B'],
+    'Sales': [100, 200, 150, 250, 120, 180]
+}
+df = pd.DataFrame(data)
+```
+
+#### **1️⃣ Single Column Group By**
+```python
+# 🔴 Category wise total sales
+df.groupby('Category')['Sales'].sum()
+
+# Output:
+# Category
+# A    370    (100+150+120)
+# B    630    (200+250+180)
+```
+
+#### **2️⃣ Multiple Column Group By**
+```python
+# 🔵 Category aur Store dono ke hisaab se
+df.groupby(['Category', 'Store'])['Sales'].sum()
+
+# Multiple grouping ke basis par aggregate
+```
+
+---
+
+### **Aggregation Functions** ⭐
+
+```python
+# 🔴 Single aggregation
+df['Sales'].mean()  # Average
+
+# 🔵 Multiple aggregations ek saath
+df['Sales'].agg(['mean', 'median', 'sum', 'count', 'min', 'max', 'std'])
+
+# Output:
+# mean      205.0
+# median    175.0
+# sum       1000
+# count        5
+# min         100
+# max         250
+# std       70.71
+```
+
+#### **Common Aggregation Functions:**
+```python
+.sum()       # 🔴 Total
+.mean()      # 🔵 Average
+.median()    # 🟡 Middle value
+.count()     # 🟢 Count
+.min()       # Minimum
+.max()       # Maximum
+.std()       # Standard deviation
+.var()       # Variance
+.describe()  # Sab stats ek saath
+```
+
+---
+
+## 🔹 **SECTION 7: PIVOT TABLE & CROSS TABLE 🔄**
+
+### **Pivot Table Kya Hota Hai?** 🤔
+
+> **Pivot Table** = Data ko rows aur columns mein organize karke summarize karte ho (Excel pivot table jaisa!)
+
+```python
+# 🔴 Sample: Sales data by Region and Product
+pd.pivot_table(df, 
+               values='Sales',        # Aggregate kaunsa column
+               index='Region',        # Rows mein
+               columns='Product')     # Columns mein
+```
+
+#### **Output Format:**
+```
+Product     A     B     C     D
+Region
+East      250   180   320   150
+North     200   290   180   220
+South     150   200   250   300
+West      280   170   190   280
+```
+
+#### **Different Aggregation Functions**
+
+**🔴 Default (Mean):**
+```python
+pd.pivot_table(df, values='Sales', index='Region', columns='Product')
+# By default mean calculate hota hai
+```
+
+**🔵 Sum:**
+```python
+pd.pivot_table(df, values='Sales', index='Region', columns='Product', aggfunc='sum')
+```
+
+**🟡 Median:**
+```python
+pd.pivot_table(df, values='Sales', index='Region', columns='Product', aggfunc='median')
+```
+
+**🟢 Count:**
+```python
+pd.pivot_table(df, values='Sales', index='Region', columns='Product', aggfunc='count')
+```
+
+#### **Multiple Values Aggregate**
+```python
+# 🔴 Sales aur Units dono ko summarize
+pd.pivot_table(df, 
+               values=['Sales', 'Units'], 
+               index='Region', 
+               columns='Product')
+```
+
+---
+
+### **Cross Table (Crosstab)** 🔀
+
+```python
+# 🔴 Frequency/counting table
+pd.crosstab(df['Region'], df['Product'])
+
+# Output: Har Region-Product combination mein count
+#         A   B   C   D
+# Region
+# East    3   2   4   1
+# North   2   3   3   2
+# South   1   2   2   3
+# West    4   1   2   2
+```
+
+**💡 Farak:**
+- **Pivot Table** = Aggregate values (sum, mean, etc.)
+- **Crosstab** = Count/frequency table
+
+---
+
+## 🔹 **SECTION 8: BASIC OPERATIONS ON DATAFRAMES 🛠️**
+
+### **1️⃣ DataFrame Information**
+
+```python
+# 🔴 DataFrame shape (rows, columns)
+df.shape  # Output: (5, 3)
+
+# 🔵 Column names
+df.columns  # Output: Index(['A', 'B', 'C'], dtype='object')
+
+# 🟡 Data types aur non-null count
+df.info()
+# Output:
+# Column  Non-Null Count  Dtype
+# A       5               int64
+# B       5               int64
+# C       5               int64
+
+# 🟢 Statistical summary
+df.describe()
+# Mean, std, min, 25%, 50%, 75%, max
+```
+
+---
+
+### **2️⃣ Arithmetic Operations**
+
+```python
+# 🔴 Column ke saath arithmetic
+df1['A'] + 20           # Har element mein 20 add
+df1['A'] * 2            # Har element ko 2 se multiply
+df1['A'] ** 2           # Square
+
+# 🔵 Columns ke beech operations
+df1['A'] + df1['B']     # Column A + Column B
+```
+
+---
+
+### **3️⃣ Apply & Lambda Functions** ⭐
+
+#### **Lambda Function**
+```python
+# 🔴 Simple lambda (ek line function)
+df1['D'] = df1['B'].apply(lambda x: x**2)
+
+# 🔵 Condition ke saath
+df1['E'] = df1['A'].apply(lambda x: 'High' if x > 3 else 'Low')
+
+# 🟡 Multiple operations
+df1['F'] = df1['A'].apply(lambda x: x + 100 * x)
+```
+
+#### **Regular Function**
+```python
+# 🔴 Function define karke apply
+def cube(x):
+    return x**3
+
+df1['B'] = df1['B'].apply(cube)
+
+# 🔵 Complex operations
+def categorize(x):
+    if x < 100:
+        return 'Low'
+    elif x < 500:
+        return 'Medium'
+    else:
+        return 'High'
+
+df1['Category'] = df1['A'].apply(categorize)
+```
+
+---
+
+## 📊 **PROJECTS IN FOLDER** 🚀
+
+### **🔹 PROJECT 1: COUNTRIES ANALYSIS** 🌍
+**File:** `COUNTRIES PRO/countires.ipynb`
+- Country data analysis
+- Population, area, GDP analysis
+- Regional comparisons
+- Data filtering aur sorting
+
+### **🔹 PROJECT 2: FEATURE EXTRACTION** 🎬
+**File:** `Feature_extraction_prject_1/FeatureExtraction.ipynb`
+- Anime dataset ka analysis
+- Feature extraction techniques
+- Data cleaning aur preprocessing
+- Pattern recognition
+
+### **🔹 PROJECT 3: MOVIES ANALYSIS** 🎥
+**File:** `MOVIES PRO/movies.ipynb`
+- Movie data analysis
+- Ratings aur reviews
+- Genre classification
+- Release date analysis
+
+### **🔹 PROJECT 4: CSV FILE READING** 📁
+**File:** `READ CSV PRO/readfile.ipynb`
+- Multiple CSV files read karna
+- Stock data analysis (stock_data.csv)
+- Different file formats
+- Data merging and combining
+
+---
+
+## 🎁 **UPDATED QUICK REFERENCE TABLE** 📋
+
+| **Operation** | **Code** | **Output** |
+|-----------|------|----------|
+| **Group By Single** | `df.groupby('Col')['Val'].sum()` | Aggregated by group |
+| **Group By Multiple** | `df.groupby(['C1','C2'])['Val'].sum()` | Multi-level grouping |
+| **Aggregation** | `df['Col'].agg(['mean','sum'])` | Multiple stats |
+| **Describe** | `df.describe()` | All statistics |
+| **Pivot Table** | `pd.pivot_table(df, values='V', index='I', columns='C')` | Summarized table |
+| **Pivot Sum** | `pd.pivot_table(df, values='V', index='I', columns='C', aggfunc='sum')` | Sum pivot |
+| **Crosstab** | `pd.crosstab(df['C1'], df['C2'])` | Frequency table |
+| **Shape** | `df.shape` | (rows, columns) |
+| **Columns** | `df.columns` | Column list |
+| **Info** | `df.info()` | Data types & non-null |
+| **Arithmetic** | `df['A'] + 20` | Element-wise operation |
+| **Lambda** | `df['A'].apply(lambda x: x**2)` | Custom operation |
+| **Function Apply** | `df['A'].apply(func)` | Apply custom function |
+
+---
+
+## 🔑 **UPDATED TERMINOLOGY TABLE** 📚
+
+| **Term** | **Matlab** | **Example** |
+|------|--------|---------|
+| **Group By** | Categories ke hisaab se organize | Region-wise sales |
+| **Aggregation** | Multiple values ko ek mein combine | sum, mean, count |
+| **Pivot Table** | Rows/Columns mein data organize | Sales by Region & Product |
+| **Crosstab** | Frequency counting table | Count by categories |
+| **Lambda** | Ek line anonymous function | `lambda x: x**2` |
+| **Apply** | Function har element par laga | Custom transformation |
+| **Shape** | DataFrame ke dimensions | (5, 3) = 5 rows, 3 cols |
+| **Describe** | Statistical summary | mean, std, min, max |
+| **Info** | Data types aur info | Column names, types |
+| **aggfunc** | Aggregation function | 'sum', 'mean', 'count' |
+
+---
+
+
 
 ### **Axis Parameter Confusion - SOLVED! ⚡**
 
