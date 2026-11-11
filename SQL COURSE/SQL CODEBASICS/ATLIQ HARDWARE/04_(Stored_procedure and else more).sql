@@ -1,4 +1,4 @@
-# multiple customer code for a single cusotmer 
+ # multiple customer code for a single cusotmer 
 Select * from dim_customer 
 where customer LIKE "%amazon%" and market = "india" ;
 
@@ -11,7 +11,7 @@ output --> market_badge
 */
 Select 
 	sum(s.sold_quantity) as total_sold_quantity,
-    market
+    c.market
 from fact_sales_monthly s
 JOIN dim_customer c 
 on s.customer_code = c.customer_code

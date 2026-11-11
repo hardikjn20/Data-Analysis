@@ -1,5 +1,5 @@
 /* 
-q) Generate reprot for
+q) Generate report for
 -- top markets
 -- top products
 -- top customers
@@ -13,10 +13,13 @@ STEPS :
 --2) AS IT TAKING LONG TIME TO PROCESS NOW TIME TO OPTIMIZE PERFORMANCE
 */
 
-	
+/* FOR NET SALES
+-- we have to gross price - pre invoice deduct ==> net invoice sales
+			  net invoice sales - post invoice deduct  ==> net sales	
+*/ 
+  
 SELECT 
-		s.date, p.product_code,
-        p.product, p.variant, s.sold_quantity,
+		s.date, p.product, p.variant, s.sold_quantity,
         pre.pre_invoice_discount_pct as pre_invoice,
         ROUND((gp.gross_price * s.sold_quantity),2) as total_gross_price
 FROM fact_sales_monthly AS s
