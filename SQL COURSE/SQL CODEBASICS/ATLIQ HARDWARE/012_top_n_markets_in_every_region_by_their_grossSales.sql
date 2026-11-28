@@ -27,3 +27,4 @@ Select * ,
 from cte2
 )
 Select * from cte3 where dns_rank <= 2 
+

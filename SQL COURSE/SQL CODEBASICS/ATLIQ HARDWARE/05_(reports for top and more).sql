@@ -36,3 +36,16 @@ WHERE
 		 
 ORDER BY date asc 
 LIMIT 10000 
+
+
+/* get fiscal_year function
+
+DROP FUNCTION get_fiscal_year;
+CREATE DEFINER=`root`@`localhost` FUNCTION `get_fiscal_year`(calendar_date DATE) RETURNS int
+    DETERMINISTIC
+BEGIN
+	DECLARE fiscal_year INT;
+    SET fiscal_year = Year(date_add(calendar_date, INTERVAL 4 Month));
+	RETURN fiscal_year;
+END
+*/
